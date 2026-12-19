@@ -1,46 +1,30 @@
-# Mediaera Srl — App Showroom
+# Showroom Mediaera
 
-Vetrina delle applicazioni promosse da **Mediaera Srl**, sviluppate da Andrea Battellocchi.
+La selezione del 19 dicembre 2026 comprende 78 progetti e 204 schermate. Le 39 schede già presenti sono affiancate dalle quattro app e dai 35 moduli indicati con «Aggiungi» nel foglio di lavoro. La sezione reCoding raccoglie 39 moduli, compresi i quattro precedenti. Il progetto principale reCoding rimane in catalogo.
 
-**Sito:** https://showroom.pubblica.app
+## Apertura e navigazione
 
-39 progetti, descrizioni estese, caratteristiche, link e 38 screenshot ingrandibili. Ricerca testuale, filtri per settore e ordinamento per nome o aggiornamento; layout responsive e catalogo leggibile anche senza JavaScript.
+Apri `dist/index.html` in un browser, oppure la copia autonoma `Showroom.html` prodotta dalla compilazione. Per distribuire il sito statico usa il contenuto di `dist/`. Il Dockerfile e la configurazione Nginx espongono solo quella cartella.
 
-## Sviluppo
+- Scopri si apre con reCoding, seguito da BlynkEyes. Propone sei copertine sfogliabili e quattro novità.
+- La ricerca si apre anche con il tasto /. I preferiti sono locali al browser.
+- Seleziona un’app per aprire il dettaglio. Le frecce della tastiera cambiano immagine. Un clic apre la galleria a tutto schermo, un secondo clic ingrandisce il contenuto. Esc torna al livello precedente.
+- Ogni app ha un indirizzo diretto, per esempio `#localizza` o `#rc-fasi-lunari`.
 
-Il sito è statico e non richiede dipendenze npm, database o chiavi API.
+## Manutenzione
 
-```sh
-node build.mjs
-```
+Modifica `catalogo.json`, `index.template.html`, `dist/app.js` e `dist/style.css`. Le immagini si trovano in `dist/assets`. Esegui `node build.mjs` per ricostruire `dist/index.html`, `dist/catalogo.js` e `Showroom.html`. La compilazione richiede Node.js e usa solo i moduli standard. Il file Excel non viene letto durante la compilazione.
 
-Aprire `dist/index.html` nel browser oppure servire `dist/` con un server statico. I testi sono in `projects.mjs`; `inventory.json` contiene i metadati dei progetti presentati, `screenshots.json` documenta le immagini. `dist/style.css` e `dist/app.js` gestiscono presentazione e interazioni.
+La galleria di ogni app è una lista di coppie con percorso e didascalia. La prima schermata compare nella griglia. Il campo fresh individua le novità di questa edizione. Il campo area associa un modulo reCoding alla sua materia. Le sei copertine e la selezione iniziale sono configurate in `dist/app.js`.
 
-`node bundle.mjs` produce una copia HTML autonoma nella cartella superiore, incorporando CSS, JavaScript e immagini.
+## Materiali e limiti
 
-## Distribuzione
+Le copertine illustrate di reCoding, BlynkEyes, Localizza, IamTrader, iQTest e Fasi Lunari sono originali generate con IA. Le gallerie usano schermate della vetrina precedente, pagine pubbliche, siti promozionali e dimostrazioni locali dei progetti. Per miniPaint la copertina di BlynkEyes è stata usata come immagine di lavoro. Le versioni mobili possono mostrare la pagina pubblica in uno schermo stretto. Le immagini non attestano un collaudo delle funzioni riservate. Marchio e font includono rispettivamente il riferimento alla fonte e la licenza in `dist/assets`.
 
-Il Dockerfile serve esclusivamente `dist/` con Nginx sulla porta interna 80. Endpoint di controllo: `/health`. Su Coolify usare repository pubblico, branch `main`, build Dockerfile e dominio HTTPS; non servono variabili d’ambiente. Avviare il deploy dal pannello dopo il push.
+Il Simulatore gravitazionale 3D è presentato tramite una prova locale. Per questo progetto e per reCoding OS manca un indirizzo pubblico del prodotto verificato. Alcuni link GitHub richiedono un’autorizzazione. Il catalogo è consultabile offline nella copia autonoma. I siti collegati richiedono una connessione.
 
-## Fonti
+## Pubblicazione
 
-Raccolta aggiornata al **19 novembre 2026**, basata sui repository GitHub, sulla documentazione e sulle pagine dei prodotti. Le date indicano i commit rilevati oppure la verifica del progetto, non necessariamente il lancio. I collegamenti ai repository delle singole app possono richiedere autorizzazione. I progetti senza repository documentato non mostrano collegamenti GitHub.
+Il sito è disponibile su [showroom.pubblica.app](https://showroom.pubblica.app/). Il ramo main contiene la build statica. Dopo il push avviare il deploy dell’applicazione Mediaera Showroom in Coolify, attendere lo stato healthy e verificare la home e il percorso `/health`.
 
-Le anteprime di ottobre sono state acquisite il 3, il 18 e il 23 ottobre 2026 da pagine pubbliche, comprese alcune schermate di accesso, e dalle anteprime locali dei quattro moduli reCoding, esplicitamente indicate nelle didascalie. L’anteprima di OpenBWR mostra la città nell’applicazione online. I siti promozionali delle app Android non sono screenshot dell’app installata. Nessun dato di aree riservate è incluso. Solo reCoding OS ha una scheda senza screenshot.
-
-Le aggiunte del 18 ottobre sono Studia, IAnt, DROVE, RoboSoccer, OpenBWR, Algoritmi, ASM 8086 IDE, Electronic Workbench e SortLab. Gli ultimi quattro hanno schede dedicate e collegamenti alle rispettive route di reCoding, che richiedono accesso alla piattaforma. BrosAI resta esclusa, come Yalper LiveReplay, Yalper Pro, Gixel e aiSisto.
-
-Il 23 ottobre è stato aggiunto dAIly, con descrizione verificata nel repository, collegamento a https://daily.pubblica.app e screenshot della schermata pubblica di accesso.
-
-Il 19 novembre sono entrati RoboArm, RoboArm for Kids, Flowcharts, Evento, reComputer.it, BlynkEyes, Doc Anon e ruleThemAll. Sette immagini provengono dai siti pubblici. Doc Anon mostra la schermata di revisione del documento di prova pubblicata con la versione 0.2.1.
-
-Le schede aggiornate di Electronic Workbench e StartUP@School mostrano il filtro RC simulato sul banco 3D e la lavagna di Orto Circolare nel manuale studenti del 17 novembre (dati dimostrativi).
-
-La pubblicazione di questa vetrina non modifica la visibilità dei repository delle applicazioni presentate.
-
-## Identità visiva
-
-Tema coordinato con [mediaera.it](https://www.mediaera.it/): logo ufficiale su fondo antracite `#1c1c1c`, superfici bianche, accento oro `#d3a907`, titoli Roboto Slab e testo Roboto. Il colore `#806600` mantiene leggibili i testi color oro su fondo chiaro. Screenshot a colori, progetti numerati e layout responsive. Le animazioni rispettano `prefers-reduced-motion`.
-
-Logo e icona originali sono conservati in `dist/assets/brand/`; provenienza in `dist/assets/brand/sources.json`. Font ospitati localmente con le rispettive licenze OFL (Roboto) e Apache 2.0 (Roboto Slab) in `dist/assets/fonts/`. Anche la copia autonoma incorpora loghi, icona e font: non richiede il sito Mediaera o Google Fonts per visualizzarli.
-
+La selezione mantiene le precedenti esclusioni di BrosAI, Yalper LiveReplay, Yalper Pro, Gixel e aiSisto. I dati della collezione precedente sono conservati in `inventory.json`, `projects.mjs` e `screenshots.json` per documentare le fonti storiche. Per aggiornare le schede in vetrina usare `catalogo.json`.

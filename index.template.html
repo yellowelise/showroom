@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Showroom — Le app di Mediaera</title>
+  <meta name="description" content="Scopri reCoding e le altre applicazioni di Mediaera. Esplora laboratori, giochi e strumenti per la scuola, il lavoro e il tempo libero.">
+  <meta property="og:title" content="Mediaera Showroom — reCoding e le app di Mediaera">
+  <meta property="og:image" content="https://showroom.pubblica.app/assets/covers/recoding.webp">
+  <link rel="preload" as="image" href="assets/covers/recoding.webp">
+  <meta name="theme-color" content="#0c0d10">
+  <link rel="icon" href="assets/brand/mediaera-icon.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#catalogo">Vai al catalogo</a>
+<header><div class="wrap top">
+  <a class="brand" href="#scopri" aria-label="Mediaera Showroom"><img width="761" height="134" src="assets/brand/mediaera-logo.png" alt="Mediaera"><span>Showroom</span></a>
+  <nav aria-label="Pagine"><a href="#scopri" aria-current="page">Scopri</a><a href="#catalogo">Catalogo</a><a href="#novita">Novità</a><a href="#recoding">reCoding</a></nav>
+  <div class="right">
+    <button class="searchOpen" aria-label="Cerca app"><i data-icon="search"></i><span>Cerca app</span><kbd>/</kbd></button>
+    <a class="saved" href="#preferiti" aria-label="Preferiti"><i data-icon="save"></i><span>Preferiti</span><b hidden></b></a>
+  </div>
+</div></header>
+<main>
+<div id="home">
+  <section class="hero" aria-roledescription="carosello" aria-label="App in evidenza">
+    <div id="art"></div>
+    <div class="wrap heroInner">
+      <div id="spot" aria-live="polite"></div>
+      <div class="slideBar">
+        <div class="steps"></div>
+        <div class="arrows">
+          <button class="round" data-slide="-1" aria-label="App precedente"><i data-icon="left"></i></button>
+          <button class="round" data-slide="1" aria-label="App successiva"><i data-icon="right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap fresh">
+    <div class="heading"><h2>Ultime novità</h2><a href="#novita">Vedi tutte <i data-icon="right"></i></a></div>
+    <div class="highlights"></div>
+  </section>
+</div>
+<section class="wrap catalog" id="catalogo">
+  <div class="heading"><h2 id="sectionTitle">Esplora il catalogo</h2><span id="total" role="status"></span></div>
+  <div class="tools">
+    <label class="find"><i data-icon="search"></i><input id="q" type="search" placeholder="Cerca per nome, argomento o funzione" aria-label="Cerca per nome, argomento o funzione"></label>
+    <select id="topic" aria-label="Filtra per materia reCoding"><option value="">Tutte le materie</option></select>
+    <select id="sort" aria-label="Ordina"><option value="">In evidenza</option><option value="az">Nome A–Z</option><option value="za">Nome Z–A</option><option value="pics">Più immagini</option></select>
+    <button class="round" id="view" aria-label="Visualizza elenco" title="Visualizza elenco"><i data-icon="list"></i></button>
+  </div>
+  <div class="pills" aria-label="Ambiti"></div>
+  <div id="results"></div>
+  <div class="empty" hidden><h3></h3><p></p><button class="cta" id="reset">Torna al catalogo</button></div>
+  <noscript>CATALOGO_STATICO</noscript>
+</section>
+</main>
+<footer><div class="wrap"><div class="foothead"><a href="https://www.mediaera.it/" target="_blank" rel="noopener"><img src="assets/brand/mediaera-logo.png" alt="Mediaera" width="761" height="134"></a><a href="#scopri">Torna all’inizio ↑</a></div>
+<p>© 2026 Mediaera Srl &nbsp; · &nbsp; Sviluppo di Andrea Battellocchi</p>
+<details><summary>Informazioni sulla raccolta</summary><p>Le copertine illustrate sono state create con l’IA per lo showroom. Nelle gallerie trovi schermate delle app, dei siti di presentazione e di sessioni dimostrative. Le versioni e i dati visibili possono differire da quelli attuali.</p><p>Raccolta del 19 dicembre 2026. Alcuni servizi richiedono l’accesso. I moduli di reCoding si aprono anche come ospite. Le preferenze di questa pagina rimangono nel browser.</p></details>
+</div></footer>
+<dialog id="detail" aria-labelledby="detailTitle"></dialog>
+<dialog id="zoom" aria-label="Galleria a schermo intero"></dialog>
+<dialog id="searchBox" aria-label="Cerca nello showroom">
+  <div class="searchTop"><i data-icon="search"></i><input type="search" autocomplete="off" placeholder="Cerca tra le app" aria-label="Cerca tra le app"><button data-close class="round" aria-label="Chiudi"><i data-icon="close"></i></button></div>
+  <div id="suggestions"></div>
+</dialog>
+<script src="catalogo.js"></script>
+<script src="app.js"></script>
+</body></html>
