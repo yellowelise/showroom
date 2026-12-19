@@ -49,6 +49,7 @@ nav a:hover,.saved:hover,.searchOpen:hover,.source:hover,.exercise:hover,.headin
 .kicker{gap:9px;font-size:12px;letter-spacing:2.1px}
 .kicker svg{fill:currentColor;stroke-width:1;width:19px}
 h1{font-size:clamp(72px,7vw,133px);letter-spacing:-.075em;line-height:1.04;font-weight:810;margin:14px 0 16px -.055em}
+.intro h1.longTitle{font-size:clamp(39px,4.7vw,86px);max-width:8.5em;text-wrap:balance;letter-spacing:-.055em}
 .metadata{gap:11px;font-size:14px;color:#ebeff3;font-weight:600}
 .metadata em{width:4px;height:4px;border-radius:50%;background:#c9cbd1}
 .metadata svg{width:16px;margin-right:-5px}
@@ -195,6 +196,7 @@ dialog[open]{animation:appear .22s}
   .brand span{display:none}
   .top{height:68px;gap:6vw}
   .heroInner{height:470px}
+  h1{font-size:min(72px,9vw)}
   .intro p{font-size:16px}
   .hero:after{background:linear-gradient(90deg,rgba(5,9,15,.88),rgba(4,8,14,.62) 35%,transparent 77%),linear-gradient(0deg,#0b0c10,transparent 30%)}
   .feature .bookmark{width:31px;height:31px;top:8px;right:8px}
@@ -224,7 +226,10 @@ dialog[open]{animation:appear .22s}
   .slideBar{bottom:10px}
   .cta{font-size:14px;padding:0 21px;min-height:45px}
   .intro .round{width:45px;height:45px}.arrows .round{width:38px;height:38px}
-  .steps button{width:21px}.steps{font-size:12px;gap:5px}
+  .intro h1.longTitle{font-size:clamp(32px,9vw,48px)}
+  .steps{font-size:12px;gap:3px;flex:1;max-width:320px;margin-right:14px}
+  .steps button{flex:1;width:auto;min-width:0}
+  .steps b{margin-right:3px}.steps span{margin-left:3px}
   .fresh{padding-top:25px}.heading a{font-size:13px;gap:6px}
   .highlights{margin-top:16px;grid-template-columns:1fr 1fr;gap:13px}
   .feature{aspect-ratio:1.26;border-radius:12px}.feature h3{font-size:21px}
@@ -249,7 +254,7 @@ dialog[open]{animation:appear .22s}
   footer{font-size:13px}
 }
 @media(max-width:510px){#results{grid-template-columns:1fr}.summary h3{font-size:22px}}
-@media(max-width:375px){.brand img{width:95px}.brand span{font-size:14px}.feature h3{font-size:17px}.feature small{font-size:8px}.steps button{width:15px}.intro p{font-size:14px}.intro h1{font-size:45px}.saved b{display:none}.heading h2{font-size:22px}}
+@media(max-width:375px){.brand img{width:95px}.brand span{font-size:14px}.feature h3{font-size:17px}.feature small{font-size:8px}.intro p{font-size:14px}.intro h1{font-size:45px}.saved b{display:none}.heading h2{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
 header{position:sticky;top:0;z-index:6;background:#0b0c10f5;backdrop-filter:blur(16px)}

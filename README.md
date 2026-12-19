@@ -6,7 +6,7 @@ La selezione del 19 dicembre 2026 comprende 78 progetti e 204 schermate. Le 39 s
 
 Apri `dist/index.html` in un browser, oppure la copia autonoma `Showroom.html` prodotta dalla compilazione. Per distribuire il sito statico usa il contenuto di `dist/`. Il Dockerfile e la configurazione Nginx espongono solo quella cartella.
 
-- Scopri si apre con reCoding, seguito da BlynkEyes. Propone sei copertine sfogliabili e quattro novità.
+- Scopri si apre con reCoding, seguito da BlynkEyes. Propone dieci copertine sfogliabili e quattro novità.
 - La ricerca si apre anche con il tasto /. I preferiti sono locali al browser.
 - Seleziona un’app per aprire il dettaglio. Le frecce della tastiera cambiano immagine. Un clic apre la galleria a tutto schermo, un secondo clic ingrandisce il contenuto. Esc torna al livello precedente.
 - Ogni app ha un indirizzo diretto, per esempio `#localizza` o `#rc-fasi-lunari`.
@@ -15,11 +15,11 @@ Apri `dist/index.html` in un browser, oppure la copia autonoma `Showroom.html` p
 
 Modifica `catalogo.json`, `index.template.html`, `dist/app.js` e `dist/style.css`. Le immagini si trovano in `dist/assets`. Esegui `node build.mjs` per ricostruire `dist/index.html`, `dist/catalogo.js` e `Showroom.html`. La compilazione richiede Node.js e usa solo i moduli standard. Il file Excel non viene letto durante la compilazione.
 
-La galleria di ogni app è una lista di coppie con percorso e didascalia. La prima schermata compare nella griglia. Il campo fresh individua le novità di questa edizione. Il campo area associa un modulo reCoding alla sua materia. Le sei copertine e la selezione iniziale sono configurate in `dist/app.js`.
+La galleria di ogni app è una lista di coppie con percorso e didascalia. La prima schermata compare nella griglia. Il campo fresh individua le novità di questa edizione. Il campo area associa un modulo reCoding alla sua materia. Le dieci copertine e la selezione iniziale sono configurate in `dist/app.js`.
 
 ## Materiali e limiti
 
-Le copertine illustrate di reCoding, BlynkEyes, Localizza, IamTrader, iQTest e Fasi Lunari sono originali generate con IA. Le gallerie usano schermate della vetrina precedente, pagine pubbliche, siti promozionali e dimostrazioni locali dei progetti. Per miniPaint la copertina di BlynkEyes è stata usata come immagine di lavoro. Le versioni mobili possono mostrare la pagina pubblica in uno schermo stretto. Le immagini non attestano un collaudo delle funzioni riservate. Marchio e font includono rispettivamente il riferimento alla fonte e la licenza in `dist/assets`.
+Le copertine illustrate di reCoding, BlynkEyes, RoboArm, RoboSoccer, VidMeUp, Simulatore gravitazionale 3D, Localizza, IamTrader, Fasi Lunari e iQTest sono originali generate con IA. Le gallerie usano schermate della vetrina precedente, pagine pubbliche, siti promozionali e dimostrazioni locali dei progetti. Per miniPaint la copertina di BlynkEyes è stata usata come immagine di lavoro. Le versioni mobili possono mostrare la pagina pubblica in uno schermo stretto. Le immagini non attestano un collaudo delle funzioni riservate. Marchio e font includono rispettivamente il riferimento alla fonte e la licenza in `dist/assets`.
 
 Il Simulatore gravitazionale 3D è presentato tramite una prova locale. Per questo progetto e per reCoding OS manca un indirizzo pubblico del prodotto verificato. Alcuni link GitHub richiedono un’autorizzazione. Il catalogo è consultabile offline nella copia autonoma. I siti collegati richiedono una connessione.
 

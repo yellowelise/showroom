@@ -23,6 +23,10 @@ const pad = n=>String(n).padStart(2,'0');
 const slides=[
   ['rc','recoding','Il laboratorio di informatica nel browser. Scrivi codice, simula circuiti e porta in classe gli esperimenti STEM di reCoding.'],
   ['blynkeyes','hero','Guida una squadra di piccoli robot tra le isole della Laguna di vetro. Dividi il gruppo ed esplora 72 settori.'],
+  ['roboarm','roboarm','Programma i movimenti di Milo Flex. Regola le articolazioni e usa il replay per capire come il robot ritrova l’equilibrio.'],
+  ['rs','robosoccer','Scrivi la strategia dei tuoi robot calciatori. Allena la squadra, sfida gli avversari e studia le azioni al replay.'],
+  ['vu','vidmeup','Trasforma una foto in un mini video sul tuo telefono. Scegli lo stile, descrivi la scena e guida la camera.'],
+  ['planetsystem','planetsystem','Crea un sistema di pianeti, scegli la velocità di ogni corpo e segui le orbite nello spazio 3D.'],
   ['localizza','map','Trasforma i tuoi fogli di calcolo in mappe interattive. Esplora i punti, confronta le zone e riscopri i tuoi dati.'],
   ['iamtrader','trader','Esplora i mercati con un portafoglio virtuale. Torna indietro nel tempo e metti alla prova le tue strategie.'],
   ['rc-fasi-lunari','moon','Segui la Luna intorno alla Terra. Cambia punto di vista e scopri come nascono le fasi lunari e le eclissi.'],
@@ -53,7 +57,7 @@ function spotlight(i){
  const [id,,text]=slides[slide],a=byId(id);
  $('#art').innerHTML=`<img alt="" fetchpriority="high" src="${img(covers[id])}">`;
  $('#spot').innerHTML=`<div class="intro"><div class="kicker">${icon('star')} IN EVIDENZA</div>
-  <h1>${a.name}</h1>
+  <h1${a.name.length>16?' class="longTitle"':''}>${esc(a.name)}</h1>
   <div class="metadata">${a.category}<em></em>${a.area||a.type}<em></em>${icon('photo')} ${a.gallery.length} immagini</div>
   <p>${text}</p>
   <div class="actions"><a class="cta" href="#${id}">${id==='rc'?'Scopri reCoding':'Scopri l’app'} ${icon('right')}</a>${saveBtn(a)}</div></div>`;
