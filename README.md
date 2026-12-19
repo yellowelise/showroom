@@ -9,13 +9,21 @@ Apri `dist/index.html` in un browser, oppure la copia autonoma `Showroom.html` p
 - Scopri si apre con reCoding, seguito da BlynkEyes. Propone dieci copertine sfogliabili e quattro novità.
 - La ricerca si apre anche con il tasto /. I preferiti sono locali al browser.
 - Seleziona un’app per aprire il dettaglio. Le frecce della tastiera cambiano immagine. Un clic apre la galleria a tutto schermo, un secondo clic ingrandisce il contenuto. Esc torna al livello precedente.
-- Ogni app ha un indirizzo diretto, per esempio `#localizza` o `#rc-fasi-lunari`.
+- Ogni app ha un indirizzo diretto, per esempio `/app/recoding/` o `/app/localizza/`. La selezione rapida apre ancora l’anteprima. I vecchi collegamenti come `#localizza` continuano a funzionare.
+
+## Ricerca e campagne
+
+`ricerca.json` associa a ciascun ID il percorso stabile, il tema della scheda e, per i progetti in evidenza, la copertina e una descrizione breve. Conserva gli indirizzi già pubblicati e prevedi un redirect se li cambi. Il generatore `seo.mjs` crea pagine statiche, metadati social, dati strutturati, robots.txt e la sitemap con le immagini. Il dominio canonico è https://showroom.pubblica.app/. Per provare i link statici senza JavaScript servi la cartella dist via HTTP.
+
+Esegui `node build.mjs` e poi `node verify-seo.mjs`. Versiona anche le pagine prodotte in dist/app. Dopo il deploy verifica /sitemap.xml e /robots.txt. La sitemap può essere inviata tramite una proprietà verificata in Search Console.
+
+I parametri UTM degli annunci non modificano il canonical. Al clic sui collegamenti di avvio delle schede, `dist/scheda.js` aggiunge in memoria l’evento `showroom_app_click` con `app_slug` al dataLayer. È un clic verso il prodotto. Per misurare registrazioni o utilizzo servono eventi sul prodotto stesso. La vetrina non carica tag pubblicitari né invia questi eventi a servizi esterni.
 
 ## Manutenzione
 
 Modifica `catalogo.json`, `index.template.html`, `dist/app.js` e `dist/style.css`. Le immagini si trovano in `dist/assets`. Esegui `node build.mjs` per ricostruire `dist/index.html`, `dist/catalogo.js` e `Showroom.html`. La compilazione richiede Node.js e usa solo i moduli standard. Il file Excel non viene letto durante la compilazione.
 
-La galleria di ogni app è una lista di coppie con percorso e didascalia. La prima schermata compare nella griglia. Il campo fresh individua le novità di questa edizione. Il campo area associa un modulo reCoding alla sua materia. Le dieci copertine e la selezione iniziale sono configurate in `dist/app.js`.
+La galleria di ogni app è una lista di coppie con percorso e didascalia. La prima schermata compare nella griglia. Il campo fresh individua le novità di questa edizione. Il campo area associa un modulo reCoding alla sua materia. L’ordine delle copertine e la selezione iniziale sono configurati in `dist/app.js`.
 
 ## Materiali e limiti
 

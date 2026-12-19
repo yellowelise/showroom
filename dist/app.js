@@ -19,21 +19,24 @@ const esc = s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceA
 const norm = s=>s.toLocaleLowerCase('it').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const img = path=>window.files?.[path] || path;
 const byId = id=>apps.find(a=>a.id===id);
+const homeTitle=document.title;
+const permalink=a=>'app/'+a.slug+'/'+(location.protocol==='file:'?'index.html':'');
+const link=a=>`href="${window.files?'#'+a.id:permalink(a)}" data-app="${a.id}"`;
 const pad = n=>String(n).padStart(2,'0');
 const slides=[
-  ['rc','recoding','Il laboratorio di informatica nel browser. Scrivi codice, simula circuiti e porta in classe gli esperimenti STEM di reCoding.'],
-  ['blynkeyes','hero','Guida una squadra di piccoli robot tra le isole della Laguna di vetro. Dividi il gruppo ed esplora 72 settori.'],
-  ['roboarm','roboarm','Programma i movimenti di Milo Flex. Regola le articolazioni e usa il replay per capire come il robot ritrova l’equilibrio.'],
-  ['rs','robosoccer','Scrivi la strategia dei tuoi robot calciatori. Allena la squadra, sfida gli avversari e studia le azioni al replay.'],
-  ['vu','vidmeup','Trasforma una foto in un mini video sul tuo telefono. Scegli lo stile, descrivi la scena e guida la camera.'],
-  ['planetsystem','planetsystem','Crea un sistema di pianeti, scegli la velocità di ogni corpo e segui le orbite nello spazio 3D.'],
-  ['localizza','map','Trasforma i tuoi fogli di calcolo in mappe interattive. Esplora i punti, confronta le zone e riscopri i tuoi dati.'],
-  ['iamtrader','trader','Esplora i mercati con un portafoglio virtuale. Torna indietro nel tempo e metti alla prova le tue strategie.'],
-  ['rc-fasi-lunari','moon','Segui la Luna intorno alla Terra. Cambia punto di vista e scopri come nascono le fasi lunari e le eclissi.'],
-  ['iqtest','iq','Trova il tassello mancante. Metti alla prova il ragionamento astratto con 24 matrici visive in 12 minuti.']
+  ['rc','Il laboratorio di informatica nel browser. Scrivi codice, simula circuiti e porta in classe gli esperimenti STEM di reCoding.'],
+  ['blynkeyes','Guida una squadra di piccoli robot tra le isole della Laguna di vetro. Dividi il gruppo ed esplora 72 settori.'],
+  ['roboarm','Programma i movimenti di Milo Flex. Regola le articolazioni e usa il replay per capire come il robot ritrova l’equilibrio.'],
+  ['rs','Scrivi la strategia dei tuoi robot calciatori. Allena la squadra, sfida gli avversari e studia le azioni al replay.'],
+  ['vu','Trasforma una foto in un mini video sul tuo telefono. Scegli lo stile, descrivi la scena e guida la camera.'],
+  ['planetsystem','Crea un sistema di pianeti, scegli la velocità di ogni corpo e segui le orbite nello spazio 3D.'],
+  ['localizza','Trasforma i tuoi fogli di calcolo in mappe interattive. Esplora i punti, confronta le zone e riscopri i tuoi dati.'],
+  ['iamtrader','Esplora i mercati con un portafoglio virtuale. Torna indietro nel tempo e metti alla prova le tue strategie.'],
+  ['rc-fasi-lunari','Segui la Luna intorno alla Terra. Cambia punto di vista e scopri come nascono le fasi lunari e le eclissi.'],
+  ['iqtest','Trova il tassello mancante. Metti alla prova il ragionamento astratto con 24 matrici visive in 12 minuti.']
 ];
-const covers=Object.fromEntries(slides.map(([id,file])=>[id,'assets/covers/'+file+'.webp']));
-const first=['rc','roboarm','evento','blynkeyes','ant','ew','vu','rs','localizza','iamtrader','rc-fasi-lunari','iqtest','rc-reti','rc-lavagna','rc-molecole-3d','flowcharts'];
+const covers=Object.fromEntries(apps.filter(a=>a.cover).map(a=>[a.id,'assets/covers/'+a.cover+'.webp']));
+const first=[...slides.map(([id])=>id),'evento','ant','ew','rc-reti','rc-lavagna','rc-molecole-3d','flowcharts'];
 const order=[...first.map(byId),...apps.filter(a=>!first.includes(a.id))];
 let saved=new Set();
 try{saved=new Set(JSON.parse(localStorage.getItem('mediaera.preferiti')||'[]').filter(byId))}catch{}
@@ -54,23 +57,23 @@ function toggle(a){
 }
 function spotlight(i){
  slide=(i+slides.length)%slides.length;
- const [id,,text]=slides[slide],a=byId(id);
+ const [id,text]=slides[slide],a=byId(id);
  $('#art').innerHTML=`<img alt="" fetchpriority="high" src="${img(covers[id])}">`;
  $('#spot').innerHTML=`<div class="intro"><div class="kicker">${icon('star')} IN EVIDENZA</div>
   <h1${a.name.length>16?' class="longTitle"':''}>${esc(a.name)}</h1>
   <div class="metadata">${a.category}<em></em>${a.area||a.type}<em></em>${icon('photo')} ${a.gallery.length} immagini</div>
   <p>${text}</p>
-  <div class="actions"><a class="cta" href="#${id}">${id==='rc'?'Scopri reCoding':'Scopri l’app'} ${icon('right')}</a>${saveBtn(a)}</div></div>`;
+  <div class="actions"><a class="cta" ${link(a)}>${id==='rc'?'Scopri reCoding':'Scopri l’app'} ${icon('right')}</a>${saveBtn(a)}</div></div>`;
  $('.steps').innerHTML=`<b>${pad(slide+1)}</b>`+slides.map(([k],j)=>`<button data-index="${j}" aria-label="Mostra ${byId(k).name}" aria-pressed="${j===slide}"></button>`).join('')+`<span>${pad(slides.length)}</span>`;
 }
-const high=a=>`<article class="feature"><a href="#${a.id}"><img src="${img(covers[a.id])}" alt=""><div><small>${a.area||a.category}</small><h3>${a.name}</h3></div></a>${saveBtn(a)}</article>`;
+const high=a=>`<article class="feature"><a ${link(a)}><img src="${img(covers[a.id])}" alt=""><div><small>${a.area||a.category}</small><h3>${a.name}</h3></div></a>${saveBtn(a)}</article>`;
 $('.highlights').innerHTML=['localizza','iamtrader','iqtest','rc-fasi-lunari'].map(i=>high(byId(i))).join('');
 const card=a=>`<article class="card">
-  <a href="#${a.id}"><div class="thumb"><img src="${img(a.gallery[0][0])}" alt="" loading="lazy"><span>${icon('photo')} ${a.gallery.length}</span></div>
-  <div class="summary"><small>${a.area?'reCoding · '+a.area:a.category+' · '+a.type}</small><h3>${esc(a.name)}</h3><p>${esc(a.tagline)}</p></div></a>${saveBtn(a)}</article>`;
+  <a ${link(a)}><div class="thumb"><img src="${img(a.gallery[0][0])}" alt="" loading="lazy"><span>${icon('photo')} ${a.gallery.length}</span></div>
+  <div class="summary"><small>${a.area?'reCoding · '+a.area:a.category+' · '+a.type}</small><h3>${esc(a.name)}</h3><p>${esc(a.subject)}</p></div></a>${saveBtn(a)}</article>`;
 const labels={scopri:'Esplora il catalogo',catalogo:'Tutte le app',recoding:'Laboratori reCoding',novita:'Novità',preferiti:'Preferiti'};
 function matches(a,s){
- const str=norm([a.name,a.category,a.type,a.area||'',a.description,a.tagline,...a.features,a.usage].join(' '));
+ const str=norm([a.name,a.subject,a.category,a.type,a.area?'reCoding':'',a.area||'',a.description,a.tagline,...a.features,a.usage].join(' '));
  return norm(s.trim()).split(/\s+/).every(t=>str.includes(t));
 }
 function render(){
@@ -124,6 +127,7 @@ function show(a){
  <p>${esc(a.description)}</p><ul>${a.features.map(x=>`<li>${icon('check')}${esc(x)}</li>`).join('')}</ul>
  <h3>In pratica</h3><p>${esc(a.usage)}</p>
  ${a.area?'<p class="hint">Puoi accedere come ospite. Salva i file sul dispositivo prima di uscire.</p>':''}
+ ${window.files?'':`<a class="exercise" href="${permalink(a)}">Pagina completa di ${esc(a.name)} ${icon('right')}</a>`}
  ${a.repo?`<a class="source" href="${esc(a.repo)}" target="_blank" rel="noopener">GitHub${a.private?' · Repository privato':''} ${icon('out')}</a>`:''}</div></div>`;
  gallery();if(!detail.open)detail.showModal();detail.scrollTop=0;document.title=a.name+' — Mediaera Showroom';
 }
@@ -134,7 +138,7 @@ function navigate(){
  const destination=Object.hasOwn(labels,id)?id:'scopri';
  const back=detail.open&&destination===mode;
  if(detail.open)detail.close();
- document.title='Showroom — Le app di Mediaera';
+ document.title=homeTitle;
  if(back)return;
  mode=destination;category='';query.value='';topic.value='';sort.value='';
  $('#home').hidden=mode!=='scopri';
@@ -150,7 +154,7 @@ function dismiss(d){
 function suggest(){
  const search=$('input',finder).value;
  const found=order.filter(a=>matches(a,search));
- $('#suggestions').innerHTML=`<small>${search?found.length+' risultati':'Da esplorare'}</small>`+found.slice(0,search?apps.length:6).map(a=>`<a href="#${a.id}"><img src="${img(a.gallery[0][0])}" loading="lazy" alt=""><span>${esc(a.name)}<small>${a.area||a.category}</small></span>${icon('right')}</a>`).join('');
+ $('#suggestions').innerHTML=`<small>${search?found.length+' risultati':'Da esplorare'}</small>`+found.slice(0,search?apps.length:6).map(a=>`<a ${link(a)}><img src="${img(a.gallery[0][0])}" loading="lazy" alt=""><span>${esc(a.name)}<small>${a.area||a.category}</small></span>${icon('right')}</a>`).join('');
 }
 function search(){const box=$('input',finder);box.value='';suggest();finder.showModal();box.focus()}
 $('input',finder).oninput=suggest;
@@ -163,8 +167,8 @@ for(const d of [detail,zoom,finder]){
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,a');if(!b)return;
  const t=b.dataset;
- if(b.hash&&byId(b.hash.slice(1))&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){
-  e.preventDefault();history.pushState({inApp:true},'',b.hash);navigate();return;
+ if(t.app&&byId(t.app)&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
+  e.preventDefault();history.pushState({inApp:true},'','#'+t.app);navigate();return;
  }
  if(b.hash&&b.hash===location.hash)navigate();
  if('slide'in t)spotlight(slide+Number(t.slide));
@@ -215,4 +219,6 @@ $('#view').onclick=()=>{
 };
 $('#reset').onclick=()=>{if(mode==='catalogo')navigate();else location.hash='catalogo'};
 window.addEventListener('hashchange',navigate);
-savedCount();spotlight(0);render();navigate();
+savedCount();spotlight(0);
+if(byId(location.hash.slice(1).toLowerCase()))render();
+navigate();

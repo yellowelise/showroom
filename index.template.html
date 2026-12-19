@@ -3,10 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Showroom — Le app di Mediaera</title>
-  <meta name="description" content="Scopri reCoding e le altre applicazioni di Mediaera. Esplora laboratori, giochi e strumenti per la scuola, il lavoro e il tempo libero.">
-  <meta property="og:title" content="Mediaera Showroom — reCoding e le app di Mediaera">
-  <meta property="og:image" content="https://showroom.pubblica.app/assets/covers/recoding.webp">
+  SEO_HEAD
   <link rel="preload" as="image" href="assets/covers/recoding.webp">
   <meta name="theme-color" content="#0c0d10">
   <link rel="icon" href="assets/brand/mediaera-icon.jpg">
@@ -25,9 +22,9 @@
 <main>
 <div id="home">
   <section class="hero" aria-roledescription="carosello" aria-label="App in evidenza">
-    <div id="art"></div>
+    <div id="art"><img alt="" fetchpriority="high" src="assets/covers/recoding.webp"></div>
     <div class="wrap heroInner">
-      <div id="spot" aria-live="polite"></div>
+      <div id="spot" aria-live="polite">PRIMA_APP</div>
       <div class="slideBar">
         <div class="steps"></div>
         <div class="arrows">
@@ -51,9 +48,8 @@
     <button class="round" id="view" aria-label="Visualizza elenco" title="Visualizza elenco"><i data-icon="list"></i></button>
   </div>
   <div class="pills" aria-label="Ambiti"></div>
-  <div id="results"></div>
+  <div id="results">CATALOGO_STATICO</div>
   <div class="empty" hidden><h3></h3><p></p><button class="cta" id="reset">Torna al catalogo</button></div>
-  <noscript>CATALOGO_STATICO</noscript>
 </section>
 </main>
 <footer><div class="wrap"><div class="foothead"><a href="https://www.mediaera.it/" target="_blank" rel="noopener"><img src="assets/brand/mediaera-logo.png" alt="Mediaera" width="761" height="134"></a><a href="#scopri">Torna all’inizio ↑</a></div>

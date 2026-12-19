@@ -269,3 +269,7 @@ noscript article{border-top:1px solid var(--line);padding:24px 0}
 noscript article p{margin-block:12px}
 noscript article a{color:var(--gold)}
 @media(max-height:600px){header{position:relative}.gallery{position:static}}
+@media(scripting:none){
+ .top nav,.top .right,.slideBar,.fresh,.catalog .tools,.pills{display:none}
+ .top{padding-block:20px}
+}
